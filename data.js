@@ -47,3 +47,59 @@ const phrases = [
   "Cheat and still lose",
   "Trash even with cheats."
 ];
+
+const extraPhrases = [
+  [
+    "If I can't do it, nobody can.",
+    "Если я не могу этого сделать, значит, никто не может."
+  ],
+  [
+    "⟦ TL ⟧ Toolgool:\n\nhttps://toolgool.site/",
+    "Ссылка на официальный сайт"
+  ],
+  [
+    "⟦ TL ⟧ Toolgool:\n\nTL script | Full Release 1.0",
+    "Полноценный релиз 1.0"
+  ],
+  [
+    "⟦ TL ⟧ Toolgool:\n\nWebSite? https://toolgool.site/",
+    "Ищешь сайт?"
+  ],
+  [
+    "Less talk. More action.",
+    "Меньше слов. Больше действий."
+  ],
+  [
+    "Skill speaks for itself.",
+    "Навыки говорят сами за себя."
+  ],
+  [
+    "Not luck. Just practice.",
+    "Не удача. Просто практика."
+  ],
+  [
+    "GG. See you next round.",
+    "Хорошая игра. До следующего раунда."
+  ],
+  [
+    "Challenge accepted.",
+    "Вызов принят."
+  ],
+  [
+    "Built different. | TL",
+    "Другой уровень. | TL"
+  ],
+  [
+    "⟦ TL ⟧ Toolgool | Official",
+    "Официальный аккаунт Toolgool"
+  ],
+  [
+    "The game isn't over yet.",
+    "Игра ещё не закончена."
+  ],
+  [
+    "Results speak louder than words.",
+    "Результаты говорят громче слов."
+  ]
+];
+const accountAliases = ["toolgool2022", "09876543212b"];
