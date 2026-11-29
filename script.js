@@ -171,3 +171,21 @@ style.textContent = `
 `;
 
 document.head.appendChild(style);
+
+(() => {
+ const key="tl-hub-folders-v1", status=$("folderStatus");
+ let folders=[], favorites=[];
+ try {folders=JSON.parse(localStorage.getItem(key)||"[]");favorites=JSON.parse(localStorage.getItem(key+"-fav")||"[]");} catch {}
+ if(!Array.isArray(folders)) folders=[]; if(!Array.isArray(favorites)) favorites=[];
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(folders));localStorage.setItem(key+"-fav",JSON.stringify(favorites));}catch{status.textContent="Storage unavailable";}};
+ const button=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="hubBtn";b.textContent=label;b.onclick=fn;return b;};
+ const panels=[...document.querySelectorAll(".grid>.panel")];let tab="Home";
+ function sites(){const root=$("links");root.replaceChildren();const q=$("hubSearch").value.toLowerCase();for(const item of links){if(!item.join(" ").toLowerCase().includes(q)||(tab==="Favorites"&&!favorites.includes(item[1])))continue;const row=document.createElement("div");row.style.display="flex";const a=linkItem(item);a.style.flex="1";row.append(a,button(favorites.includes(item[1])?"★":"☆",()=>{favorites=favorites.includes(item[1])?favorites.filter(x=>x!==item[1]):[...favorites,item[1]];save();sites();}));root.append(row);}}
+ function navigate(t){tab=t;panels.forEach((p,i)=>p.hidden=!(t==="Home"||((t==="Sites"||t==="Favorites")&&i===0)||(t==="Mail"&&i===1)||(t==="Folders"&&i===2)||(t==="Phrases"&&i===3)));$("hubSearch").hidden=!["Home","Sites","Favorites"].includes(t);for(const b of $("hubNav").children)b.setAttribute("aria-pressed",String(b.textContent===t));sites();}
+ for(const t of ["Home","Sites","Folders","Favorites","Mail","Phrases"])$("hubNav").append(button(t,()=>navigate(t)));
+ $("hubSearch").oninput=sites;
+ function valid(url){try{return ["https:","http:"].includes(new URL(url).protocol);}catch{return false;}}
+ function render(){const root=$("folderList");root.replaceChildren();folders.forEach((f,i)=>{const card=document.createElement("div");card.className="folderCard";const title=document.createElement("h3");title.textContent=f.name;card.append(title,button("Open all",()=>{let blocked=0;for(const s of f.sites){if(!valid(s[1]))continue;const w=window.open("about:blank","_blank");if(w){w.opener=null;w.location.replace(s[1]);}else blocked++;}status.textContent=blocked?blocked+" tabs blocked. Allow pop-ups and open missing sites manually.":"Tabs requested in saved order.";}),button("Rename",()=>{const n=prompt("Folder name",f.name);if(n?.trim()){f.name=n.trim();save();render();}}),button("Duplicate",()=>{folders.push({name:f.name+" copy",sites:f.sites.map(s=>[...s])});save();render();}),button("Delete",()=>{if(confirm("Delete folder?")){folders.splice(i,1);save();render();}}));const list=document.createElement("ol");f.sites.forEach((s,j)=>{const li=document.createElement("li");li.draggable=true;li.ondragstart=e=>e.dataTransfer.setData("text/plain",String(j));li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData("text/plain"));if(Number.isInteger(from)&&from>=0&&from<f.sites.length){f.sites.splice(j,0,f.sites.splice(from,1)[0]);save();render();}};li.append(linkItem(s),button("↑",()=>{if(j>0){[f.sites[j-1],f.sites[j]]=[f.sites[j],f.sites[j-1]];save();render();}}),button("↓",()=>{if(j<f.sites.length-1){[f.sites[j+1],f.sites[j]]=[f.sites[j],f.sites[j+1]];save();render();}}),button("Remove",()=>{f.sites.splice(j,1);save();render();}));list.append(li);});card.append(list);const select=document.createElement("select");select.className="hubInput";links.forEach((s,j)=>{const o=document.createElement("option");o.value=j;o.textContent=s[0];select.append(o);});card.append(select,button("Add site",()=>{f.sites.push([...links[Number(select.value)]]);save();render();}),button("Custom URL",()=>{const u=prompt("Site URL (https://...)");if(!valid(u)){if(u)status.textContent="Invalid URL";return;}const n=prompt("Site name",new URL(u).hostname);if(n?.trim()){f.sites.push([n.trim(),u]);save();render();}}));root.append(card);});}
+ $("newFolder").onclick=()=>{const n=prompt("Folder name");if(n?.trim()){folders.push({name:n.trim(),sites:[]});save();render();}};
+ render();navigate("Home");
+})();
