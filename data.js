@@ -1,4 +1,8 @@
 const links = [
+  ["Firebase", "https://console.firebase.google.com/"],
+  ["Discord", "https://discord.com/app"],
+  ["Telegram", "https://web.telegram.org/"],
+  ["Toolgool", "https://toolgool.site/"],
   ["YouTube", "https://youtube.com/"],
   ["GitHub", "https://github.com/"],
   ["Gmail", "https://gmail.com/"],
