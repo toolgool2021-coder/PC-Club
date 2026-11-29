@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="./style.css">
   <script src="./data.js" defer></script>
   <script src="./script.js" defer></script>
-</head>
+<style>
+.hubNav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.hubBtn,.hubNav button,.hubInput{background:#141c2b;color:#e7efff;border:1px solid #34435c;border-radius:10px;padding:10px 14px;font:inherit}.hubNav button[aria-pressed=true]{background:#31558a}.hubInput{width:100%;box-sizing:border-box;margin-bottom:16px}.folderCard{background:#101827;border:1px solid #34435c;border-radius:14px;padding:16px;margin:12px 0}.folderCard button{margin:4px}.folderCard ol{padding-left:24px}.folderCard li{padding:5px}.folderCard input{max-width:100%}.panel[hidden],#hubSearch[hidden]{display:none!important}.hero{padding-block:24px}#bgVideo,.scanlines,.noise,#cursorGlow{display:none!important}body{background:#080d17!important}.panel{background:#101827!important;border-radius:16px!important}.item{border-radius:10px!important}
+</style></head>
 <body>
   <video id="bgVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
     <source src="./image/VID_20261104_135345_408.mp4" type="video/mp4">
@@ -36,7 +38,7 @@
       <div class="heroLine"></div>
     </header>
 
-    <section class="grid">
+    <nav id="hubNav" class="hubNav"></nav><input id="hubSearch" class="hubInput" placeholder="Search sites"><section class="grid">
       <article class="panel">
         <div class="panelHead">
           <h2><i class="symbol">↗</i> Quick links</h2>
@@ -53,7 +55,7 @@
         <div class="items" id="emails"></div>
       </article>
 
-      <article class="panel full">
+      <article class="panel full" id="folderPanel"><div class="panelHead"><h2>Folders</h2><button class="hubBtn" id="newFolder">+ New folder</button></div><div id="folderList"></div><p id="folderStatus" role="status"></p></article><article class="panel full">
         <div class="panelHead">
           <h2><i class="symbol">ϟ</i> Manage trolling • click to copy</h2>
           <span class="count">03 / PHRASES</span>
