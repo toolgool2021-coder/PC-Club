@@ -9,4 +9,68 @@
 .tl-support-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:700px){.tl-support-link{min-height:34px;padding:7px 10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.tl-support-link{transition:none;animation:none;scroll-behavior:auto}}
-</style></head><body><header><div class="inner"><div class="brand"><span class="mark">TL</span><div>TOOLGOOL<small>PC CLUB / LAUNCHER</small></div></div><nav id="nav"></nav><a class="tl-support-link" href="https://support.toolgool.site/?product=other">Поддержка</a></div></header><main><div class="intro"><div><h1 id="heading">Быстрый запуск</h1><p>Твоё рабочее пространство в одном месте.</p></div><input id="search" placeholder="Поиск сайтов и фраз" aria-label="Поиск"></div><section id="folderSection"><h2>Готовые папки</h2><div class="folders" id="folders"></div></section><section id="siteSection"><h2>Все сайты</h2><div class="apps" id="links"></div></section><section id="mailSection"><h2>Почта</h2><div class="copygrid" id="emails"></div></section><section id="phraseSection"><h2>Английские фразы</h2><div class="copygrid" id="phrases"></div></section></main><div id="status" role="status" hidden></div></body></html>
+</style><style>
+.moo-config-row{width:100%;margin-bottom:14px}.moo-config-row>span{flex:1}.moo-config-row strong{font-size:15px}
+#mooConfigDialog{color:inherit;background:#171b24;border:1px solid #343b49;border-radius:16px;padding:24px;width:min(620px,calc(100% - 32px));max-height:85vh;overflow:auto;box-shadow:0 20px 80px #0009}
+#mooConfigDialog::backdrop{background:#090b12c9;backdrop-filter:blur(5px)}
+#mooConfigDialog h2{margin-bottom:10px}#mooConfigDialog ol{line-height:1.6;padding-left:22px;color:#b1b9ca}
+.moo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.moo-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #414b61;background:#252c3b;border-radius:9px;padding:10px 14px;color:#d6dfff;font-weight:650;cursor:pointer}
+#mooBookmark{background:#a9baff;color:#141820;border-color:#a9baff;cursor:grab}#mooBookmark:active{cursor:grabbing}
+.moo-action:hover{filter:brightness(1.12)}.moo-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:12px}
+#mooConfigDialog details{border-top:1px solid #343b49;padding-top:16px;margin-top:18px}#mooConfigDialog summary{cursor:pointer;color:#a9baff}
+.moo-value{display:grid;gap:6px;margin:14px 0}.moo-value label{font-size:12px;color:#a9c7ff;overflow-wrap:anywhere}
+.moo-value textarea{width:100%;min-height:48px;resize:vertical;border:1px solid #343b49;border-radius:8px;padding:8px;background:#10141d;color:inherit;font:12px monospace;overflow-wrap:anywhere}
+#mooFeedback{min-height:1.2em;font-size:13px}
+</style></head><body><header><div class="inner"><div class="brand"><span class="mark">TL</span><div>TOOLGOOL<small>PC CLUB / LAUNCHER</small></div></div><nav id="nav"></nav><a class="tl-support-link" href="https://support.toolgool.site/?product=other">Поддержка</a></div></header><main><div class="intro"><div><h1 id="heading">Быстрый запуск</h1><p>Твоё рабочее пространство в одном месте.</p></div><input id="search" placeholder="Поиск сайтов и фраз" aria-label="Поиск"></div><section id="folderSection"><h2>Готовые папки</h2><div class="folders" id="folders"></div></section><section id="siteSection"><h2>Все сайты</h2><button type="button" id="mooConfigOpen" class="copyrow moo-config-row"><span><strong>MooMoo.io · Мои настройки</strong><small>Управление, магазин и параметры интерфейса</small></span><b>НАСТРОИТЬ</b></button><div class="apps" id="links"></div></section><section id="mailSection"><h2>Почта</h2><div class="copygrid" id="emails"></div></section><section id="phraseSection"><h2>Английские фразы</h2><div class="copygrid" id="phrases"></div></section></main><div id="status" role="status" hidden></div><dialog id="mooConfigDialog" aria-labelledby="mooConfigTitle">
+<div class="moo-dialog-head"><h2 id="mooConfigTitle">MooMoo.io · Применить конфигурацию</h2><form method="dialog"><button type="submit" class="moo-action" aria-label="Закрыть">✕</button></form></div>
+<p>31 клавиша, 69 предметов магазина (57 скрыты), камера, разрешение, FPS, CPS, пинг и цвет №4. Настройки аккаунта не затрагиваются.</p>
+<ol><li>Если правила ПК-клуба и браузер разрешают, включи панель закладок (Ctrl+Shift+B) и перетащи на неё кнопку «TL MooMoo Config».</li><li>Открой игру на moomoo.io и нажми созданную закладку.</li><li>Подтверди применение. Игра обновится с сохранёнными настройками.</li></ol>
+<div class="moo-actions"><a id="mooBookmark" class="moo-action" draggable="true">TL MooMoo Config</a><a class="moo-action" href="https://moomoo.io/" target="_blank" rel="noopener noreferrer">Открыть игру ↗</a></div>
+<p id="mooFeedback" role="status" aria-live="polite"></p>
+<details><summary>Ручной импорт (если закладки недоступны)</summary><p>На странице игры открой F12 → Application → Local Storage → https://moomoo.io. Для каждого ключа ниже вставь только его значение в столбец Value. Если ключ отсутствует, создай его. Затем обнови страницу. Не меняй другие записи. Если доступ к инструментам запрещён, используй обычные настройки игры.</p><div id="mooValues"></div></details>
+<p>На общем компьютере после игры удали созданную закладку, если она больше не нужна, и выйди из своего аккаунта.</p>
+</dialog><script>
+(()=>{
+  "use strict";
+  const config={
+  "moo_keybinds": "{\"moveUp\":87,\"moveLeft\":65,\"moveDown\":83,\"moveRight\":68,\"attack\":32,\"autoGather\":89,\"food\":81,\"kind_mill\":0,\"kind_mine\":0,\"kind_primary\":0,\"kind_secondary\":0,\"kind_spawn\":0,\"kind_spikes\":69,\"kind_trap\":82,\"kind_turret\":0,\"kind_walls\":0,\"lockDir\":85,\"mapMarker\":67,\"mapPing\":0,\"menu_game\":0,\"menu_store\":66,\"menu_tribe\":84,\"slot0\":49,\"slot1\":50,\"slot2\":51,\"slot3\":52,\"slot4\":53,\"slot5\":54,\"slot6\":55,\"slot7\":56,\"slot8\":57}",
+  "moo_shop": "{\"combined\":true,\"acc\":[],\"all\":[\"h7\",\"a15\",\"h6\",\"h40\",\"h12\",\"a11\",\"h31\",\"h15\",\"h53\",\"h20\",\"a18\",\"a21\",\"h51\",\"h50\",\"h28\",\"h29\",\"h30\",\"h36\",\"h37\",\"h38\",\"h44\",\"h35\",\"h42\",\"h43\",\"h49\",\"h57\",\"h8\",\"h2\",\"h5\",\"h4\",\"h18\",\"h1\",\"h10\",\"h48\",\"h59\",\"h23\",\"h13\",\"h9\",\"h32\",\"h22\",\"h60\",\"h26\",\"h21\",\"h46\",\"h14\",\"h11\",\"h58\",\"h27\",\"h52\",\"h55\",\"h56\",\"h61\",\"a12\",\"a9\",\"a10\",\"a3\",\"a8\",\"a17\",\"a6\",\"a4\",\"a5\",\"a2\",\"a1\",\"a7\",\"a14\",\"a20\",\"a16\",\"a13\",\"a19\"],\"hats\":[\"h40\",\"h6\",\"h7\",\"h53\",\"h12\",\"h31\",\"h15\",\"h20\",\"h58\",\"h27\",\"h52\",\"h55\",\"h56\",\"h61\",\"h51\",\"h50\",\"h28\",\"h29\",\"h30\",\"h36\",\"h37\",\"h38\",\"h44\",\"h35\",\"h42\",\"h43\",\"h49\",\"h57\",\"h8\",\"h2\",\"h5\",\"h4\",\"h18\",\"h1\",\"h10\",\"h48\",\"h59\",\"h23\",\"h13\",\"h9\",\"h32\",\"h22\",\"h60\",\"h26\",\"h21\",\"h46\",\"h14\",\"h11\"],\"hidden\":{\"a1\":1,\"a2\":1,\"a3\":1,\"a4\":1,\"a5\":1,\"a6\":1,\"a7\":1,\"a8\":1,\"a9\":1,\"a10\":1,\"a12\":1,\"a13\":1,\"a14\":1,\"a16\":1,\"a17\":1,\"a19\":1,\"a20\":1,\"h1\":1,\"h2\":1,\"h4\":1,\"h5\":1,\"h8\":1,\"h9\":1,\"h10\":1,\"h11\":1,\"h13\":1,\"h14\":1,\"h18\":1,\"h21\":1,\"h22\":1,\"h23\":1,\"h26\":1,\"h27\":1,\"h28\":1,\"h29\":1,\"h30\":1,\"h32\":1,\"h35\":1,\"h36\":1,\"h37\":1,\"h38\":1,\"h42\":1,\"h43\":1,\"h44\":1,\"h46\":1,\"h48\":1,\"h49\":1,\"h50\":1,\"h51\":1,\"h52\":1,\"h55\":1,\"h56\":1,\"h57\":1,\"h58\":1,\"h59\":1,\"h60\":1,\"h61\":1}}",
+  "camera_lock": "true",
+  "native_resolution": "true",
+  "show_cps": "true",
+  "show_fps": "true",
+  "show_ping": "true",
+  "skin_color": "4"
+};
+  const apply=function(config){
+  if(location.origin!=="https://moomoo.io" && location.origin!=="https://www.moomoo.io"){
+    alert("Открой https://moomoo.io/ и нажми закладку на странице игры.");return;
+  }
+  if(!confirm("Применить 8 сохранённых настроек MooMoo.io и обновить страницу?"))return;
+  const previous=[];
+  try{
+    for(const key of Object.keys(config))previous.push([key,localStorage.getItem(key)]);
+    for(const [key,value] of Object.entries(config))localStorage.setItem(key,value);
+  }catch(error){
+    for(const [key,value] of previous){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch{}}
+    alert("Не удалось применить настройки. Используй ручной импорт или настройки игры.");return;
+  }
+  location.reload();
+};
+  const dialog=document.getElementById("mooConfigDialog");
+  const feedback=document.getElementById("mooFeedback");
+  const bookmark=document.getElementById("mooBookmark");
+  bookmark.href="javascript:"+encodeURIComponent("void ("+apply.toString()+")("+JSON.stringify(config)+")");
+  bookmark.addEventListener("click",event=>{event.preventDefault();feedback.textContent="Перетащи кнопку на панель закладок, затем открой игру и нажми закладку.";});
+  document.getElementById("mooConfigOpen").addEventListener("click",()=>{feedback.textContent="";dialog.showModal();});
+  for(const [key,value] of Object.entries(config)){
+    const item=document.createElement("div");item.className="moo-value";
+    const label=document.createElement("label");label.htmlFor="moo-value-"+key;label.textContent=key;
+    const field=document.createElement("textarea");field.id=label.htmlFor;field.readOnly=true;field.rows=value.length>100?3:1;field.value=value;field.spellcheck=false;
+    const button=document.createElement("button");button.type="button";button.className="moo-action";button.textContent="Копировать значение";
+    button.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(value);feedback.textContent="Скопировано: "+key;button.textContent="Скопировано";}catch{field.focus();field.select();feedback.textContent="Выделено: "+key+". Нажми Ctrl+C.";button.textContent="Выделено · Ctrl+C";}setTimeout(()=>button.textContent="Копировать значение",2000);});
+    item.append(label,field,button);document.getElementById("mooValues").append(item);
+  }
+})();
+</script></body></html>
